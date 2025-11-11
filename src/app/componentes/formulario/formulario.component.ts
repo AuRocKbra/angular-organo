@@ -1,15 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component, input, OnInit, output, SimpleChanges } from '@angular/core';
-import { FormGroup, FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import {CommonModule} from '@angular/common';
+import {Component, OnInit, output} from '@angular/core';
+import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {RouterLink} from '@angular/router';
 
-import { GeneroLiterario, Livro } from '../livro/livro';
-import { CampoTextoComponent } from '../campo-texto/campo-texto.component';
-import { ListaSuspensaComponent } from '../lista-suspensa/lista-suspensa.component';
-import { BotaoComponent } from '../botao/botao.component';
-import { DivisorComponent } from '../divisor/divisor.component';
-import { TituloComponent } from '../titulo/titulo.component';
-import { SubtituloComponent } from '../subtitulo/subtitulo.component';
+import {GeneroLiterario, Livro} from '../livro/livro';
+import {CampoTextoComponent} from '../campo-texto/campo-texto.component';
+import {ListaSuspensaComponent} from '../lista-suspensa/lista-suspensa.component';
+import {BotaoComponent} from '../botao/botao.component';
+import {DivisorComponent} from '../divisor/divisor.component';
+import {TituloComponent} from '../titulo/titulo.component';
+import {SubtituloComponent} from '../subtitulo/subtitulo.component';
 import {LivrosService} from '../../services/livros.service';
 
 @Component({
@@ -31,6 +31,7 @@ import {LivrosService} from '../../services/livros.service';
 export class FormularioComponent implements OnInit {
   livroFormulario!: FormGroup;
   generos: GeneroLiterario[] = [];
+  novoLivro = output<Livro>();
 
   constructor(
     private formBuilder: FormBuilder,
@@ -52,4 +53,12 @@ export class FormularioComponent implements OnInit {
       imagem: ['']
     })
   };
+
+  emitirLivroAtualizado(){
+    const livro:Livro ={
+      ...this.livroFormulario.value,
+      genero: this.generos.find(g => g.id === this.livroFormulario.value.genero)
+    }
+    this.novoLivro.emit(livro);
+  }
 }

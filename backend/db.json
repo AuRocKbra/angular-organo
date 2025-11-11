@@ -186,6 +186,17 @@
         "value": "Romance"
       },
       "favorito": false
+    },
+    {
+      "id": "jbF719X",
+      "titulo": "Livro teste",
+      "autoria": "Anônimo",
+      "favorito": false,
+      "genero": {
+        "id": "misterio",
+        "value": "Mistério"
+      },
+      "imagem": ""
     }
   ]
 }

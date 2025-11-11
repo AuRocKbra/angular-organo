@@ -41,4 +41,8 @@ export class LivrosService {
       })
     )
   }
+
+  adicionarNovoLivro(novoLivro:Livro): Observable<Livro>{
+    return this.httpClient.post<Livro>(this.API_LIVROS, novoLivro);
+  }
 }

@@ -28,7 +28,7 @@ export class ListaSuspensaComponent implements ControlValueAccessor {
   constructor(private livroService: LivrosService) {
   }
 
-  ngOinit(){
+  ngOnInit(){
     this.opcoes = this.livroService.generos;
   }
 
