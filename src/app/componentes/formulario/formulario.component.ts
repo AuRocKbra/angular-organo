@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {Component, OnInit, output} from '@angular/core';
+import {Component, OnInit, output, input, OnChanges, SimpleChanges} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 
@@ -28,10 +28,11 @@ import {LivrosService} from '../../services/livros.service';
   templateUrl: './formulario.component.html',
   styleUrl: './formulario.component.css'
 })
-export class FormularioComponent implements OnInit {
+export class FormularioComponent implements OnInit,OnChanges {
   livroFormulario!: FormGroup;
   generos: GeneroLiterario[] = [];
   novoLivro = output<Livro>();
+  livro = input<Livro|null>(null);
 
   constructor(
     private formBuilder: FormBuilder,
@@ -41,6 +42,15 @@ export class FormularioComponent implements OnInit {
   ngOnInit() {
     this.inicializarlivroFormulario();
     this.generos = this.livroService.generos;
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if(changes['livro'] && this.livro()){
+      this.livroFormulario.patchValue({
+        ...this.livro(),
+        genero: this.livro()?.genero?.id || ""
+      })
+    }
   }
 
   inicializarlivroFormulario() {

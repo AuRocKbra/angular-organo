@@ -45,4 +45,12 @@ export class LivrosService {
   adicionarNovoLivro(novoLivro:Livro): Observable<Livro>{
     return this.httpClient.post<Livro>(this.API_LIVROS, novoLivro);
   }
+
+  atualizarFavorito(livro:Livro): Observable<Livro>{
+    return this.httpClient.patch<Livro>(`${this.API_LIVROS}/${livro.id}`,{favorito: livro.favorito});
+  }
+
+  obterLivroPorId(id: string):Observable<Livro> {
+    return this.httpClient.get<Livro>(`${this.API_LIVROS}/${id}`);
+  }
 }
